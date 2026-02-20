@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>OnionArchitecture.Domain</RootNamespace>
+  </PropertyGroup>
+  <!--
+    ONION ARCHITECTURE - DOMAIN LAYER (Innermost Core)
+
+    This is the absolute CENTER of the onion.
+    It has ZERO dependencies on any other project.
+
+    Contains:
+    - Entities (Product, Order)
+    - Value Objects (OrderStatus)
+    - Domain Exceptions
+
+    KEY DIFFERENCE FROM HEXAGONAL:
+    - No repository interfaces here!
+    - Interfaces live in Application layer in Onion
+  -->
+</Project>

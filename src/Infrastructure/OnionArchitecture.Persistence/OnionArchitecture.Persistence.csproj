@@ -1,0 +1,36 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>OnionArchitecture.Persistence</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Infrastructure depends on Application (to implement its interfaces) -->
+    <ProjectReference Include="..\..\Core\OnionArchitecture.Application\OnionArchitecture.Application.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="8.0.*" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="8.0.*">
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+      <PrivateAssets>all</PrivateAssets>
+    </PackageReference>
+  </ItemGroup>
+
+  <!--
+    ONION ARCHITECTURE - INFRASTRUCTURE LAYER (Outermost)
+    ═══════════════════════════════════════════════════════
+
+    This is the OUTERMOST layer of the onion.
+    It implements interfaces defined in the Application layer.
+
+    Contains:
+    - DbContext (EF Core)
+    - Repository implementations
+
+    Dependencies point INWARD:
+    Infrastructure → Application → Domain
+  -->
+</Project>

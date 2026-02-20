@@ -1,0 +1,31 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>OnionArchitecture.Application</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Application depends only on Domain (inner layer) -->
+    <ProjectReference Include="..\OnionArchitecture.Domain\OnionArchitecture.Domain.csproj" />
+  </ItemGroup>
+
+  <!--
+    ONION ARCHITECTURE - APPLICATION LAYER
+    ══════════════════════════════════════
+
+    This layer wraps around the Domain layer.
+
+    Contains:
+    - ALL Interfaces (repositories, services) ← KEY DIFFERENCE FROM HEXAGONAL!
+    - DTOs (Data Transfer Objects)
+    - Application Services (use case implementations)
+
+    KEY DIFFERENCE FROM HEXAGONAL:
+    - In Hexagonal: Repository interfaces are in Domain (Secondary Ports)
+    - In Onion: ALL interfaces are in Application layer
+
+    This layer defines the "shape" of the application.
+  -->
+</Project>
